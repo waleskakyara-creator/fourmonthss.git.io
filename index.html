@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 meses de nós ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#f3a8bd;
+  --pink2:#e9c0cd;
+  --pink3:#bd6f8a;
+  --dark:#351f2a;
+  --dark2:#4c303b;
+  --soft:#fff6f9;
+  --line:#ead5dc;
+  --white:#fff;
+}
+body{
+  min-height:100vh;
+  background:linear-gradient(145deg,#fff9fb,#f9e5ec);
+  color:var(--dark);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:hidden;
+}
+main{width:100%;min-height:100vh}
+.screen{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:38px 20px;
+  animation:in .5s ease;
+}
+.screen.active{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+h1,h2,h3{
+  font-family:"Playfair Display",serif;
+  font-weight:500;
+  line-height:1.08
+}
+h1{font-size:clamp(45px,11vw,82px)}
+h2{font-size:clamp(35px,8vw,60px)}
+em{color:var(--pink3)}
+.sub{
+  max-width:560px;
+  line-height:1.7;
+  margin:18px auto 25px;
+  color:#705761
+}
+button{
+  border:0;
+  background:var(--dark);
+  color:#fff;
+  border-radius:999px;
+  padding:14px 27px;
+  font:600 14px "DM Sans";
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 8px 24px #8e52601c
+}
+button:hover{transform:translateY(-2px);opacity:.92}
+button.secondary{
+  background:#fff;
+  color:var(--dark);
+  border:1px solid var(--line);
+  box-shadow:none
+}
+.home-buttons{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:8px
+}
+.heartmark{
+  color:var(--pink3);
+  font-size:65px;
+  margin-bottom:18px;
+  animation:pulse 1.8s infinite
+}
+@keyframes pulse{50%{transform:scale(1.1)}}
+
+/* tela inicial */
+#home .heartmark{font-size:54px}
+.home-title{max-width:800px}
+
+/* tela do NÃO */
+.no-screen{
+  background:radial-gradient(circle at center,#fff,#f8dce6)
+}
+.no-screen h2{font-size:clamp(40px,9vw,72px)}
+
+/* primeira página */
+.chatbox{
+  width:min(560px,100%);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:25px 0
+}
+.bubble{
+  padding:14px 18px;
+  border-radius:18px;
+  max-width:86%;
+  text-align:left;
+  line-height:1.55;
+  background:#fff;
+  box-shadow:0 6px 22px #7e445312
+}
+.bubble.right{
+  align-self:flex-end;
+  background:#f1c4d2
+}
+
+/* envelopes */
+.envelopes{
+  width:min(760px,100%);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(145px,1fr));
+  gap:14px;
+  margin:25px 0 15px
+}
+.envelope{
+  min-height:165px;
+  border-radius:20px;
+  background:#fff;
+  color:var(--dark);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  padding:18px 12px;
+  box-shadow:0 8px 28px #8e526014;
+}
+.envelope .flap{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:66%;
+  background:linear-gradient(135deg,#f3d2dc,#e9bdcb);
+  clip-path:polygon(0 0,50% 72%,100% 0);
+  transform-origin:top center;
+  transition:transform .55s ease;
+  z-index:3
+}
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+.envelope .paper{
+  position:absolute;
+  left:9%;
+  top:18%;
+  width:82%;
+  height:70%;
+  background:#fffafa;
+  border:1px solid #f0dce2;
+  border-radius:10px;
+  padding:35px 8px 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+  opacity:0;
+  transform:translateY(16px);
+  transition:.55s ease;
+  overflow:auto;
+}
+.envelope.open .paper{
+  opacity:1;
+  transform:translateY(0)
+}
+.paper-text{
+  font-size:11px;
+  line-height:1.45;
+  color:#674c56;
+}
+.envelope b,.envelope .hint{
+  position:relative;
+  z-index:4;
+  transition:.25s
+}
+.envelope b{
+  display:block;
+  font:500 28px "Playfair Display";
+  color:var(--pink3);
+  margin-bottom:9px
+}
+.envelope .hint{
+  font-size:11px;
+  color:#806a72
+}
+.envelope.open b,.envelope.open .hint{
+  opacity:0
+}
+.continue{margin-top:8px}
+
+/* ranking verdadeiro */
+.ranking-board{
+  width:min(620px,100%);
+  margin:22px 0 14px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 10px 30px #8e526014;
+}
+.ranking-title{
+  font:500 27px "Playfair Display";
+  color:var(--pink3);
+  margin-bottom:12px
+}
+.rankrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  padding:8px 6px;
+  border-bottom:1px solid #f0e0e5;
+  text-align:left
+}
+.rankrow:last-child{border-bottom:0}
+.ranknum{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#f8dce5;
+  color:var(--pink3);
+  font-weight:700;
+  flex:none
+}
+.rankvalue{
+  color:#7c6970;
+  font-size:14px
+}
+.rankvalue.filled{
+  color:var(--dark);
+  font-weight:700
+}
+.option-area{
+  width:min(620px,100%);
+  margin:8px 0 5px
+}
+.option-title{
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#967780;
+  margin-bottom:10px
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px
+}
+.options button{
+  background:#fff;
+  color:var(--dark);
+  border:1px solid var(--line);
+  box-shadow:none;
+  text-align:left
+}
+.options button:disabled{opacity:.55;cursor:default}
+.feedback{
+  min-height:42px;
+  margin:10px 0 2px;
+  color:#795967;
+  line-height:1.5
+}
+.quit{
+  display:none;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:4px
+}
+.quit.show{display:flex}
+
+/* final */
+.final{
+  background:radial-gradient(circle at 50% 30%,#fff,#f8dfe7)
+}
+.bigline{max-width:760px}
+.counter{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:25px 0 10px
+}
+.counter div{
+  min-width:78px;
+  padding:13px 8px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:17px
+}
+.counter strong{
+  display:block;
+  font:500 28px "Playfair Display"
+}
+.counter span{
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  opacity:.6
+}
+.count-label{
+  color:#866b75;
+  font-size:13px;
+  margin-top:5px
+}
+
+/* carta em página própria */
+.letter-screen{background:linear-gradient(145deg,#fff8fa,#f8e2e9)}
+.letter{
+  width:min(720px,100%);
+  text-align:left;
+  background:#fffdfd;
+  padding:31px 27px;
+  border-radius:22px;
+  border:1px solid var(--line);
+  box-shadow:0 12px 40px #8b4d6218;
+  line-height:1.8
+}
+.letter h3{
+  font-size:32px;
+  margin-bottom:20px
+}
+.letter p{
+  margin-bottom:16px;
+  color:#5f4a53
+}
+.signature{
+  text-align:right;
+  font-family:"Playfair Display";
+  font-style:italic;
+  font-size:19px
+}
+
+#hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:30
+}
+.float{
+  position:absolute;
+  bottom:-30px;
+  color:#d88ba3;
+  animation:float 6s linear forwards;
+  opacity:.55
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+@media(max-width:450px){
+  .envelopes{grid-template-columns:1fr 1fr;gap:10px}
+  .envelope{min-height:155px;padding:16px 8px}
+  .envelope b{font-size:23px}
+  .paper-text{font-size:10px}
+  .options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<main>
+
+<!-- INÍCIO -->
+<section class="screen active" id="home">
+  <div class="heartmark">♡</div>
+  <div class="home-title">
+    <h1>Para a minha<br><em>princesinha.</em></h1>
+  </div>
+  <div class="home-buttons">
+    <button onclick="show('ready')">Preparada?</button>
+  </div>
+</section>
+
+<!-- PREPARADA -->
+<section class="screen" id="ready">
+  <div class="heartmark">♡</div>
+  <h2>Preparada?</h2>
+  <p class="sub"></p>
+  <div class="home-buttons">
+    <button onclick="show('chat')">Sim</button>
+    <button class="secondary" onclick="show('no')">Não</button>
+  </div>
+</section>
+
+<!-- NÃO -->
+<section class="screen no-screen" id="no">
+  <div class="heartmark">♥</div>
+  <h2>TA PREPARADA SIM!</h2>
+  <button onclick="show('ready')">Voltar</button>
+</section>
+
+<!-- PRIMEIRA PÁGINA -->
+<section class="screen" id="chat"
+  <div class="chatbox">
+    <div class="bubble">Oi amor</div>
+    <div class="bubble right">Oi princesa</div>
+    <div class="bubble">E pensar que um feliz aniversário iria dar um breve início da nossa história</div>
+    <div class="bubble right">Agora eu não vivo sem você</div>
+  </div>
+  <button onclick="show('moments')">Continuar</button>
+</section>
+
+<!-- MOMENTOS CUTIE -->
+<section class="screen" id="moments">
+  <h2>momentos cutie<br><em>da diva maliani</em></h2>
+
+  <div class="envelopes">
+    <button class="envelope" onclick="openEnvelope(this,'17/05',' Tudo são fases e a gente vai enfrentar tudo juntas uma segurando a mão da outra. EU TE AMOOO MEU GRANDE AMOR ♡')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>17/05</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openEnvelope(this,'07/06','Cada dia q passa vc me faz eu me apaixonar mais e mais por vc, eu quero casar com vc tds os dias da minha vida')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>07/06</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openEnvelope(this,'03/07','eu sou muitooo feliz com vc amor ♡')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>03/07</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openEnvelope(this,'09/08','eu amo quando eu acordo e tem textinhos seus, e mensagens apaixonadas eu acho incrível na vrdd vc é incrível e perfeita meu amor, eu te amoooo tanto meu amor')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>09/08</b><span class="hint">abrir envelope ♡</span>
+    </button>
+  </div>
+
+  <button onclick="show('loves')">Continuar</button>
+</section>
+
+<!-- 4 COISAS -->
+<section class="screen" id="loves">
+  <h2>4 coisas que<br><em>eu amo em você</em></h2>
+
+
+  <div class="envelopes">
+    <button class="envelope" onclick="openLove(this,'Seu jeitinho','Eu amo o seu jeitinho. Suas manias, suas loucuras e tudo que faz você ser exatamente quem você é.')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>01</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openLove(this,'Seu carinho','Eu amo o seu carinho. Cada mensagem, cada demonstração e cada pequeno detalhe que me faz sentir amada mesmo de longe.')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>02</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openLove(this,'Nossa conexão','Eu amo a nossa conexão. Mesmo com a distância, você consegue estar presente nos meus pensamentos e nos meus dias.')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>03</b><span class="hint">abrir envelope ♡</span>
+    </button>
+    <button class="envelope" onclick="openLove(this,'O nosso nós','Eu amo o nosso nós. A nossa história, tudo que já vivemos e tudo que ainda vamos viver.')">
+      <div class="flap"></div><div class="paper"><div class="paper-text"></div></div>
+      <b>04</b><span class="hint">abrir envelope ♡</span>
+    </button>
+  </div>
+
+  <button onclick="show('ranking')">Continuar</button>
+</section>
+
+<!-- RANKING -->
+<section class="screen" id="ranking">
+  <h2>Ranking:<br><em>o que eu mais amo em você?</em></h2>
+
+  <div class="ranking-board">
+    <div class="ranking-title">Ranking ♡</div>
+    <div class="rankrow"><span class="ranknum">1</span><span id="rank1" class="rankvalue">— escolha uma opção —</span></div>
+    <div class="rankrow"><span class="ranknum">2</span><span id="rank2" class="rankvalue">— escolha uma opção —</span></div>
+    <div class="rankrow"><span class="ranknum">3</span><span id="rank3" class="rankvalue">— escolha uma opção —</span></div>
+    <div class="rankrow"><span class="ranknum">4</span><span id="rank4" class="rankvalue">— escolha uma opção —</span></div>
+    <div class="rankrow"><span class="ranknum">5</span><span id="rank5" class="rankvalue">— escolha uma opção —</span></div>
+  </div>
+
+  <div class="option-area">
+    <div class="option-title" id="rankInstruction">Agora escolha o que fica em 1º lugar</div>
+    <div class="options">
+      <button onclick="rankAnswer('Eu toda',this)">eu toda</button>
+      <button onclick="rankAnswer('Os olhinhos',this)">olhinhos</button>
+      <button onclick="rankAnswer('A boca',this)">boca</button>
+      <button onclick="rankAnswer('O cabelo',this)">cabelo</button>
+      <button onclick="rankAnswer('A preciosa',this)">xota hihi</button>
+    </div>
+  </div>
+
+  <div id="rankFeedback" class="feedback"></div>
+
+  <div id="quitBox" class="quit">
+    <button onclick="show('final')">Sim, desistir</button>
+    <button class="secondary" onclick="resetRanking()">Não, continuar</button>
+  </div>
+</section>
+
+<!-- ÚLTIMA PÁGINA -->
+<section class="screen final" id="final">
+  <div class="heartmark">♡</div>
+  <h2 class="bigline">milhares de mensagens,<br>muita saudade,<br><em>e sempre será nós</em></h2>
+
+  <button onclick="show('letter')">Carta Para A Minha Momo</button>
+</section>
+
+<!-- CARTA -->
+<section class="screen letter-screen" id="letter">
+  <article class="letter">
+    <h3>Para a minha futura esposa,</h3>
+    <p>Meu amor, quatro meses podem parecer só uma pequena parte do tempo, mas para mim carregam uma história enorme. Carregam conversas, risadas, saudades, carinho, brincadeiras e todos aqueles momentos que fizeram você se tornar uma parte tão importante dos meus dias.</p>
+    <p>É engraçado pensar que tudo começou de um jeito tão simples e que, aos poucos, você foi ocupando um espaço que eu nem sabia que estava esperando por alguém. Hoje eu olho para nós e só consigo pensar em como sou feliz por ter encontrado você.</p>
+    <p>Eu amo o jeito que você consegue deixar meus dias melhores, mesmo quando existe uma tela entre nós. Amo cada mensagem, cada detalhe, cada demonstração de carinho e até as nossas besteiras. Tudo isso virou parte da nossa história.</p>
+    <p>A saudade existe, e às vezes aperta. Mas ela também me lembra o quanto você é importante para mim e o quanto eu quero viver muitos outros momentos ao seu lado. Quero continuar comemorando meses, anos e tudo que ainda vier depois deles.</p>
+    <p>Obrigada por ser minha princesa, minha companheira e essa pessoa tão especial. Que esses quatro meses sejam apenas o começo de uma história muito maior, porque eu ainda quero viver muita coisa com você.</p>
+    <p>Eu escolheria você de novo, em qualquer lugar, em qualquer momento e em qualquer versão da nossa história.</p>
+    <p class="signature">Feliz 4 meses, meu amor.<br>Com amor, sua futura esposa. ♡</p>
+  </article>
+  <button style="margin-top:20px" onclick="show('final')">Voltar</button>
+</section>
+
+</main>
+
+<script>
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+/* Envelopes: a mensagem fica DENTRO do envelope */
+function openEnvelope(el,date,message){
+  document.querySelectorAll("#moments .envelope").forEach(e=>{
+    if(e!==el)e.classList.remove("open");
+  });
+  el.classList.toggle("open");
+  if(el.classList.contains("open")){
+    el.querySelector(".paper-text").textContent=message;
+  }
+}
+
+/* 4 coisas: a mensagem também fica DENTRO do envelope */
+function openLove(el,title,message){
+  document.querySelectorAll("#loves .envelope").forEach(e=>{
+    if(e!==el)e.classList.remove("open");
+  });
+  el.classList.toggle("open");
+  if(el.classList.contains("open")){
+    el.querySelector(".paper-text").textContent=message;
+  }
+}
+
+/* RANKING */
+const correctOrder=["Eu toda","Os olhinhos","A boca","O cabelo","A preciosa"];
+let rankPosition=0;
+let attempts=3;
+
+function rankAnswer(value,button){
+  const feedback=document.getElementById("rankFeedback");
+
+  if(value===correctOrder[rankPosition]){
+    document.getElementById("rank"+(rankPosition+1)).textContent=value;
+    document.getElementById("rank"+(rankPosition+1)).classList.add("filled");
+    button.disabled=true;
+    rankPosition++;
+
+    if(rankPosition===5){
+      document.getElementById("rankInstruction").textContent="Ranking completo! ♡";
+      feedback.innerHTML="<b>PARABÉNS, VOCÊ ACERTOU! ♥</b>";
+      document.querySelectorAll(".options button").forEach(b=>b.disabled=true);
+      heartsBurst();
+      setTimeout(()=>show("final"),1800);
+    }else{
+      document.getElementById("rankInstruction").textContent=
+        "Agora escolha o que fica em "+(rankPosition+1)+"º lugar";
+      feedback.textContent="Acertou! Agora vamos para o próximo. ♡";
+    }
+  }else{
+    button.classList.add("wrong");
+    attempts--;
+
+    if(attempts>0){
+      feedback.textContent="Errou! Você ainda tem "+attempts+" "+(attempts===1?"chance":"chances")+".";;
+      setTimeout(()=>button.classList.remove("wrong"),600);
+    }else{
+      feedback.textContent="Você usou as 3 chances... quer desistir?";
+      document.querySelectorAll(".options button").forEach(b=>b.disabled=true);
+      document.getElementById("quitBox").classList.add("show");
+    }
+  }
+}
+
+function resetRanking(){
+  attempts=3;
+  rankPosition=0;
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById("rank"+i);
+    el.textContent="— escolha uma opção —";
+    el.classList.remove("filled");
+  }
+  document.querySelectorAll(".options button").forEach(b=>{
+    b.disabled=false;
+    b.classList.remove("wrong");
+  });
+  document.getElementById("rankInstruction").textContent="Agora escolha o que fica em 1º lugar";
+  document.getElementById("rankFeedback").textContent="";
+  document.getElementById("quitBox").classList.remove("show");
+}
+
+/* Contagem regressiva para o próximo dia 20 */
+function getNextAnniversary(){
+  const now=new Date();
+  let year=now.getFullYear();
+  let month=now.getMonth();
+  let target=new Date(year,month,20,0,0,0);
+  if(target<=now) target=new Date(year,month+1,20,0,0,0);
+  return target;
+}
+function updateCountdown(){
+  const diff=Math.max(0,getNextAnniversary().getTime()-Date.now());
+  const total=Math.floor(diff/1000);
+  const d=Math.floor(total/86400);
+  const h=Math.floor(total%86400/3600);
+  const m=Math.floor(total%3600/60);
+  const s=total%60;
+  document.getElementById("cdDays").textContent=d;
+  document.getElementById("cdHours").textContent=h;
+  document.getElementById("cdMinutes").textContent=m;
+  document.getElementById("cdSeconds").textContent=s;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* Corações */
+function heartsBurst(){
+  for(let i=0;i<28;i++){
+    setTimeout(()=>{
+      const e=document.createElement("div");
+      e.className="float";
+      e.textContent="♡";
+      e.style.left=Math.random()*100+"%";
+      e.style.fontSize=(14+Math.random()*28)+"px";
+      e.style.animationDuration=(3+Math.random()*3)+"s";
+      document.getElementById("hearts").appendChild(e);
+      setTimeout(()=>e.remove(),6500);
+    },i*55);
+  }
+}
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="float";
+  e.textContent="♡";
+  e.style.left=Math.random()*100+"%";
+  e.style.fontSize=(12+Math.random()*18)+"px";
+  document.getElementById("hearts").appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+},900);
+</script>
+</body>
+  </html>
